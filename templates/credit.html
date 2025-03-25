@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SeatX Credits</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 300vh; /* Enough scrolling space */
+      overflow-x: hidden;
+    }
+
+    .image-sequence {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: black;
+    }
+
+    img {
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      position: absolute;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="image-sequence">
+    <img id="frame" src="{{ url_for('static', filename='frames/frame_0001.jpg') }}" alt="Frame">
+  </div>
+
+  <script>
+    const frame = document.getElementById("frame");
+    const totalFrames = 443; // Change this to the total number of images you extracted
+    const framePath = "{{ url_for('static', filename='frames/frame_') }}"; // Path to frames
+
+    window.addEventListener("scroll", () => {
+      const scrollPosition = window.scrollY;
+      const maxScroll = document.body.scrollHeight - window.innerHeight;
+
+      // Map scroll position to frame index
+      let frameIndex = Math.round((scrollPosition / maxScroll) * (totalFrames - 1)) + 1;
+
+      // Ensure valid frame range
+      frameIndex = Math.max(1, Math.min(totalFrames, frameIndex));
+
+      // Update image source dynamically
+      frame.src = `${framePath}${String(frameIndex).padStart(4, "0")}.png`;
+    });
+  </script>
+
+</body>
+</html>

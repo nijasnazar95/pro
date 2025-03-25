@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Notification Panel</title>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            position: relative;
+            background: linear-gradient(to bottom right, #0b6ea7, #e28743);
+            overflow: hidden;
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 20px 40px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 400px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            color: #0b6ea7;
+            margin-bottom: 20px;
+        }
+
+        select, input[type="file"], textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            font-size: 1rem;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        /* Increased message box size */
+        textarea {
+            height: 200px;
+            resize: vertical;
+        }
+
+        button {
+            background-color: #e28743;
+            color: white;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #c67134;
+        }
+
+        /* Emergency Send Button in Red */
+        .btn-emergency {
+            background-color: #dc3545;
+        }
+
+        .btn-emergency:hover {
+            background-color: #b02a37;
+        }
+
+        .logo-container {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 10;
+        }
+
+        .logo-container img {
+            width: 100px;
+            height: auto;
+        }
+    </style>
+
+    <script>
+        function updateFileInputs() {
+            var selection = document.getElementById("recipient").value;
+            document.getElementById("studentsFile").style.display = (selection === "Students" || selection === "Both") ? "block" : "none";
+            document.getElementById("facultyFile").style.display = (selection === "Faculties" || selection === "Both") ? "block" : "none";
+        }
+    </script>
+</head>
+<body>
+    <div class="logo-container">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="SeatX Logo">
+    </div>
+    
+    <div class="container">
+        <h1>Emergency Notification Panel</h1>
+        
+        <form action="/upload_emergency_data" method="POST" enctype="multipart/form-data">
+            <label for="recipient">Select Recipients:</label>
+            <select id="recipient" name="recipient" onchange="updateFileInputs()">
+                <option value="Students">Students</option>
+                <option value="Faculties">Faculties</option>
+                <option value="Both">Both</option>
+            </select>
+
+            <input type="file" id="studentsFile" name="students_file" accept=".xlsx, .csv" style="display:block;">
+            <input type="file" id="facultyFile" name="faculty_file" accept=".xlsx, .csv" style="display:none;">
+
+            <button type="submit">Upload</button>
+        </form>
+
+        <form action="/send_emergency_notification" method="POST">
+            <textarea name="message" maxlength="500" placeholder="Enter your emergency message here (max 500 characters)..." required></textarea>
+            <button type="submit" class="btn-emergency">Send Emergency Notification</button>
+        </form>
+    </div>
+</body>
+</html>
